@@ -45,17 +45,17 @@ const dialogProjectLinkLabel = document.querySelector("#dialog-project-link-labe
 const dialogSample = document.querySelector("#dialog-sample");
 const dialogScreenshots = document.querySelector("#dialog-screenshots");
 
-document.querySelectorAll("button.project-link[data-description]").forEach((button) => {
+document.querySelectorAll("[data-project-preview]").forEach((button) => {
   button.addEventListener("click", () => {
     const card = button.closest(".project-card");
-    const screenshots = JSON.parse(button.dataset.screenshots);
+    const screenshots = JSON.parse(card.dataset.screenshots);
     dialog.classList.toggle("project-dialog--screenshots", screenshots.length > 0);
     dialogImage.hidden = screenshots.length > 0;
     dialogScreenshots.hidden = screenshots.length === 0;
     dialogScreenshots.replaceChildren();
 
     if (screenshots.length === 0) {
-      dialogImage.src = button.querySelector("img").src;
+      dialogImage.src = card.querySelector("img").src;
     }
     screenshots.forEach(({ src, caption }) => {
       const figure = document.createElement("figure");
@@ -78,11 +78,11 @@ document.querySelectorAll("button.project-link[data-description]").forEach((butt
       dialogScreenshots.append(figure);
     });
     dialogCategory.textContent = card.querySelector(".project-category").textContent;
-    dialogTitle.textContent = button.querySelector(".project-title").textContent;
-    dialogDescription.textContent = button.dataset.description;
-    dialogStack.textContent = button.querySelector(".project-stack").textContent;
+    dialogTitle.textContent = card.querySelector(".project-title").textContent;
+    dialogDescription.textContent = card.dataset.description;
+    dialogStack.textContent = card.querySelector(".project-stack").textContent;
 
-    const details = JSON.parse(button.dataset.details);
+    const details = JSON.parse(card.dataset.details);
     dialogDetails.hidden = details.length === 0;
     dialogDetails.replaceChildren(...details.map(({ title, text }) => {
       const section = document.createElement("section");
@@ -94,7 +94,7 @@ document.querySelectorAll("button.project-link[data-description]").forEach((butt
       return section;
     }));
 
-    const { demoUrl, figmaUrl, sampleTrackingNumber } = button.dataset;
+    const { demoUrl, figmaUrl, sampleTrackingNumber } = card.dataset;
     const projectUrl = demoUrl || figmaUrl;
     dialogProjectLink.hidden = !projectUrl;
     if (projectUrl) {

@@ -15,6 +15,8 @@ untuk menambah proyek, lalu isi id yang unik, judul, kategori, teknologi,
 jalur gambar, tautan, dan deskripsi. Gunakan "preview" pada link untuk membuka
 dialog detail, atau masukkan URL proyek. Jika mengganti id proyek yang ditautkan
 dari bagian Bidang Keahlian, sesuaikan juga href kartu tersebut.
+Isi featured dengan true untuk kartu unggulan. Untuk tombol utama, gunakan demoUrl
+atau figmaUrl.
 Gunakan details untuk menambahkan bagian berisi title dan text ke dialog.
 Gunakan screenshots untuk menambahkan galeri gambar ke dialog proyek.
 Tambahkan figmaUrl jika ingin menyertakan tombol ke desain di Figma.

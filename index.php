@@ -4,11 +4,13 @@ $skills = ['PHP', 'HTML', 'CSS', 'JavaScript', 'Tailwind CSS', 'Figma'];
 
 // Salin satu entri untuk menambah proyek. Gunakan id yang unik.
 // Isi link dengan 'preview' untuk dialog, atau masukkan URL proyek.
+// Isi featured dengan true agar proyek muncul di kartu unggulan.
 // Jika mengubah id proyek yang ditautkan dari Bidang Keahlian,
 // sesuaikan juga href kartu tersebut.
 $projects = [
     [
         'id' => 'talamau-logistik-cargo',
+        'featured' => true,
         'title' => 'Talamau Logistik Cargo',
         'category' => 'Aplikasi Logistik Internasional',
         'techStack' => ['PHP'],
@@ -34,6 +36,7 @@ $projects = [
     ],
     [
         'id' => 'yuka-catshop',
+        'featured' => true,
         'title' => 'Yuka CatShop',
         'category' => 'Desain UI/UX Situs Web',
         'techStack' => ['Figma'],
@@ -74,6 +77,11 @@ $projects = [
         'link' => 'preview',
         'description' => 'Eksperimen pemrograman kreatif tentang cara cahaya lembut dan gerak perlahan mengubah suasana sebuah komposisi digital.',
     ],
+];
+
+$projectGroups = [
+    'featured' => array_filter($projects, static fn ($project) => !empty($project['featured'])),
+    'concepts' => array_filter($projects, static fn ($project) => empty($project['featured'])),
 ];
 
 function escapeHtml(string $value): string
@@ -234,45 +242,89 @@ $previewUrl = $siteUrl === '' ? $previewPath : $siteUrl . '/' . $previewPath;
       <?php if ($projects === []): ?>
         <p>Belum ada proyek yang ditampilkan.</p>
       <?php else: ?>
-        <div class="project-grid grid" id="project-grid">
-          <?php foreach (array_values($projects) as $index => $project): ?>
-            <?php
-            $isPreview = $project['link'] === 'preview';
-            $screenshots = $project['screenshots'] ?? [];
-            $direction = match ($index % 4) {
-                0 => 'left-soft',
-                3 => 'right-soft',
-                default => 'up',
-            };
-            ?>
-            <article class="project-card<?= $screenshots ? ' project-card--screenshots' : '' ?>" id="project-<?= escapeHtml($project['id']) ?>" data-assemble-trigger>
-              <div data-assemble="<?= $direction ?>">
-                <?php if ($isPreview): ?>
-                  <button class="project-link w-full text-left" type="button" aria-haspopup="dialog" data-description="<?= escapeHtml($project['description']) ?>"
+        <div id="project-grid">
+          <?php foreach ($projectGroups as $group => $entries): ?>
+            <?php if ($entries === []) continue; ?>
+            <?php $isFeatured = $group === 'featured'; ?>
+            <?php if (!$isFeatured): ?>
+              <section class="project-concepts" aria-labelledby="concepts-title">
+                <div class="project-concepts-heading">
+                  <h3 id="concepts-title" class="eyebrow">Konsep &amp; Eksperimen</h3>
+                </div>
+            <?php endif; ?>
+            <div class="project-grid project-grid--<?= $group ?>">
+              <?php foreach (array_values($entries) as $index => $project): ?>
+                <?php
+                $isPreview = $project['link'] === 'preview';
+                $screenshots = $project['screenshots'] ?? [];
+                $direction = $isFeatured ? ($index % 2 === 0 ? 'left-soft' : 'right-soft') : 'up';
+                $demoUrl = $project['demoUrl'] ?? '';
+                $figmaUrl = $project['figmaUrl'] ?? '';
+                $actionUrl = $demoUrl ?: ($figmaUrl ?: ($isPreview ? '' : $project['link']));
+                $actionLabel = $demoUrl ? 'Coba Demo' : ($figmaUrl ? 'Lihat Figma' : 'Buka Proyek');
+                ?>
+                <article class="project-card<?= $isFeatured ? ' project-card--featured' : '' ?>" id="project-<?= escapeHtml($project['id']) ?>" data-assemble-trigger
+                  <?php if ($isPreview): ?>
+                    data-description="<?= escapeHtml($project['description']) ?>"
                     data-details="<?= escapeHtml(json_encode($project['details'] ?? [], JSON_THROW_ON_ERROR)) ?>"
                     data-screenshots="<?= escapeHtml(json_encode($screenshots, JSON_THROW_ON_ERROR)) ?>"
-                    data-demo-url="<?= escapeHtml($project['demoUrl'] ?? '') ?>"
+                    data-demo-url="<?= escapeHtml($demoUrl) ?>"
                     data-sample-tracking-number="<?= escapeHtml($project['sampleTrackingNumber'] ?? '') ?>"
-                    data-figma-url="<?= escapeHtml($project['figmaUrl'] ?? '') ?>">
-                <?php else: ?>
-                  <a class="project-link w-full text-left" href="<?= escapeHtml($project['link']) ?>">
-                <?php endif; ?>
-                    <img src="<?= escapeHtml($project['image']) ?>" alt="" loading="lazy" decoding="async" width="720" height="960">
-                    <span class="project-overlay">
-                      <span>
-                        <span class="project-title"><?= escapeHtml($project['title']) ?></span>
-                        <span class="project-stack"><?= escapeHtml(implode(' · ', $project['techStack'])) ?></span>
-                      </span>
-                      <span class="project-icon" aria-hidden="true">↗</span>
-                    </span>
-                <?php if ($isPreview): ?>
-                  </button>
-                <?php else: ?>
-                  </a>
-                <?php endif; ?>
-                <p class="project-category eyebrow"><?= escapeHtml($project['category']) ?></p>
-              </div>
-            </article>
+                    data-figma-url="<?= escapeHtml($figmaUrl) ?>"
+                  <?php endif; ?>
+                >
+                  <div data-assemble="<?= $direction ?>">
+                    <?php if ($isFeatured): ?>
+                      <div class="project-feature-cover">
+                        <img src="<?= escapeHtml($project['image']) ?>" alt="" loading="lazy" decoding="async">
+                      </div>
+                      <div class="project-feature-body">
+                        <div class="project-feature-meta">
+                          <p class="project-category eyebrow"><?= escapeHtml($project['category']) ?></p>
+                          <p class="project-stack"><?= escapeHtml(implode(' · ', $project['techStack'])) ?></p>
+                        </div>
+                        <h3 class="project-title"><?= escapeHtml($project['title']) ?></h3>
+                        <p class="project-summary"><?= escapeHtml($project['description']) ?></p>
+                        <div class="project-feature-actions">
+                          <?php if ($actionUrl !== ''): ?>
+                            <a class="project-action" href="<?= escapeHtml($actionUrl) ?>" target="_blank" rel="noopener noreferrer">
+                              <?= escapeHtml($actionLabel) ?> <span aria-hidden="true">↗</span>
+                            </a>
+                          <?php endif; ?>
+                          <?php if ($isPreview): ?>
+                            <button class="project-detail" type="button" aria-haspopup="dialog" data-project-preview
+                              aria-label="Lihat detail <?= escapeHtml($project['title']) ?>">Lihat Detail</button>
+                          <?php endif; ?>
+                        </div>
+                      </div>
+                    <?php else: ?>
+                      <?php if ($isPreview): ?>
+                        <button class="project-link" type="button" aria-haspopup="dialog" data-project-preview>
+                      <?php else: ?>
+                        <a class="project-link" href="<?= escapeHtml($project['link']) ?>">
+                      <?php endif; ?>
+                          <img src="<?= escapeHtml($project['image']) ?>" alt="" loading="lazy" decoding="async" width="720" height="405">
+                          <span class="project-overlay">
+                            <span>
+                              <span class="project-title"><?= escapeHtml($project['title']) ?></span>
+                              <span class="project-stack"><?= escapeHtml(implode(' · ', $project['techStack'])) ?></span>
+                            </span>
+                            <span class="project-icon" aria-hidden="true">↗</span>
+                          </span>
+                      <?php if ($isPreview): ?>
+                        </button>
+                      <?php else: ?>
+                        </a>
+                      <?php endif; ?>
+                      <p class="project-category eyebrow"><?= escapeHtml($project['category']) ?></p>
+                    <?php endif; ?>
+                  </div>
+                </article>
+              <?php endforeach; ?>
+            </div>
+            <?php if (!$isFeatured): ?>
+              </section>
+            <?php endif; ?>
           <?php endforeach; ?>
         </div>
       <?php endif; ?>

@@ -42,7 +42,7 @@ Vercel menjalankan halaman PHP melalui [runtime komunitas `vercel-php`](https://
 
 ## Mengubah isi portofolio
 
-- **Proyek.** Edit daftar `$projects` di awal [index.php](index.php). Salin satu entri untuk menambah proyek, beri `id` unik, lalu isi judul, kategori, teknologi, gambar, dan deskripsi. Simpan gambar di `assets/` dan gunakan jalur seperti `assets/nama-proyek.png`.
+- **Proyek.** Edit daftar `$projects` di awal [index.php](index.php). Salin satu entri untuk menambah proyek, beri `id` unik, lalu isi judul, kategori, teknologi, gambar, dan deskripsi. Simpan gambar di `assets/` dan gunakan jalur seperti `assets/nama-proyek.png`. Isi `featured` dengan `true` untuk menaruh proyek di bagian unggulan.
 - **Detail proyek.** Isi `link` dengan `'preview'` untuk membuka dialog, atau gunakan URL proyek agar kartu langsung menuju tautan tersebut. Di dialog, `details` berisi pasangan `title` dan `text`, sedangkan `screenshots` berisi pasangan `src` dan `caption`. Isi `figmaUrl` jika ingin menampilkan tombol Figma.
 - **Keahlian.** Edit daftar `$skills` di awal `index.php`.
 - **Bio dan kontak.** Edit bagian **Tentang** dan **Kontak** di `index.php`.
