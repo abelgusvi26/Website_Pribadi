@@ -30,6 +30,16 @@ Jika perintah `php` tidak dikenali dan XAMPP terpasang di lokasi berikut, jalank
 & "C:\xampp\php\php.exe" -S 127.0.0.1:8080
 ```
 
+## Hosting di Vercel Hobby
+
+1. Commit dan push konfigurasi Vercel ke GitHub, termasuk `vercel.json` dan `api/index.php`.
+2. Masuk ke [Vercel](https://vercel.com/new) dengan GitHub. Pilih akun **Hobby** dan impor repositori `Website_Pribadi`.
+3. Gunakan **Framework Preset → Other** dan biarkan **Root Directory** di root repositori. Perintah build dan folder output sudah ditentukan di `vercel.json`.
+4. Klik **Deploy**. Setelah status **Ready**, buka domain produksi dari dashboard dan cek beranda, dialog proyek, dan `/assets/beelo-preview.jpg`.
+5. Jika gambar pratinjau memakai alamat yang salah, isi `BEELO_SITE_URL` di **Settings → Environment Variables** untuk **Production** dengan URL produksi, lalu redeploy.
+
+Vercel menjalankan halaman PHP melalui [runtime komunitas `vercel-php`](https://github.com/vercel-community/php). Push baru ke branch produksi akan memicu [deployment dari GitHub](https://vercel.com/docs/git).
+
 ## Mengubah isi portofolio
 
 - **Proyek.** Edit daftar `$projects` di awal [index.php](index.php). Salin satu entri untuk menambah proyek, beri `id` unik, lalu isi judul, kategori, teknologi, gambar, dan deskripsi. Simpan gambar di `assets/` dan gunakan jalur seperti `assets/nama-proyek.png`.

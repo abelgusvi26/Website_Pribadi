@@ -88,6 +88,10 @@ $previewAlt = 'Portofolio BEELO dengan potret Abel Gusvi Pratama di depan latar 
 
 // Isi BEELO_SITE_URL dengan URL publik jika hosting memakai proxy atau subfolder.
 $siteUrl = rtrim(getenv('BEELO_SITE_URL') ?: '', '/');
+$vercelProductionHost = getenv('VERCEL_PROJECT_PRODUCTION_URL');
+if ($siteUrl === '' && $vercelProductionHost) {
+    $siteUrl = 'https://' . $vercelProductionHost;
+}
 $host = $_SERVER['HTTP_HOST'] ?? '';
 if ($siteUrl === '' && preg_match('/^[a-z0-9.-]+(?::[0-9]+)?$/iD', $host)) {
     $scheme = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off' ? 'https' : 'http';
