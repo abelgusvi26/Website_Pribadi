@@ -176,6 +176,7 @@ $previewUrl = $siteUrl === '' ? $previewPath : $siteUrl . '/' . $previewPath;
           <a class="circle-link" href="#disciplines" aria-label="Gulir ke bidang keahlian">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14m-5-5 5 5 5-5"/></svg>
           </a>
+          <a class="hero-work-link" href="#projects">Lihat Karya</a>
         </div>
         <p class="hero-credit"><span>Portofolio karya</span>Abel Gusvi Pratama</p>
       </div>
@@ -225,7 +226,7 @@ $previewUrl = $siteUrl === '' ? $previewPath : $siteUrl . '/' . $previewPath;
           <p class="eyebrow">Tentang Abel</p>
           <h2 class="editorial-title" id="about-title">Perancang<br> Digital</h2>
           <div class="about-rule" aria-hidden="true"></div>
-          <p>Saya Abel Gusvi Pratama, pengembang antarmuka web dan perancang UI/UX yang tertarik pada tipografi ekspresif. Saya mengubah ide visual menjadi situs responsif dengan memperhatikan detail yang memudahkan orang menggunakannya.</p>
+          <p>Saya Abel Gusvi Pratama, pengembang web yang berfokus pada aplikasi PHP dan desain antarmuka di Figma. Saya tertarik merancang alur yang mudah diikuti, dari melacak pengiriman hingga memesan layanan.</p>
         </div>
         <div class="about-visual" data-assemble="right-wide">
           <img src="assets/abel-tentang.jpg" alt="Abel Gusvi Pratama berdiri di samping pilar" loading="lazy" width="960" height="1280">
