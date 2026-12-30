@@ -177,8 +177,10 @@ img { display: block; max-width: 100%; }
 .dialog-details section { border-top: 1px solid var(--line); padding-top: 12px; }
 .dialog-details h3 { margin-bottom: 5px; font-size: .92rem; font-weight: 600; }
 .dialog-details p { color: var(--muted); font-size: .88rem; }
-.dialog-figma:not([hidden]) { display: inline-flex; gap: 9px; align-items: center; margin-top: 16px; border: 1px solid var(--line); border-radius: 999px; padding: 7px 13px; font-size: 13px; font-weight: 600; }
-.dialog-figma:hover { background: var(--ink); color: var(--paper); }
+.dialog-project-link:not([hidden]) { display: inline-flex; gap: 9px; align-items: center; margin-top: 16px; border: 1px solid var(--line); border-radius: 999px; padding: 7px 13px; font-size: 13px; font-weight: 600; }
+.dialog-project-link:hover { background: var(--ink); color: var(--paper); }
+.dialog-sample { margin-top: 8px; color: var(--muted); font-size: .82rem; }
+.dialog-sample code { margin-left: 4px; color: var(--ink); user-select: all; }
 .dialog-screenshots:not([hidden]) { display: grid; gap: 20px; margin-top: 24px; }
 .dialog-screenshots figure { margin: 0; }
 .dialog-screenshots a { display: block; overflow: hidden; border: 1px solid var(--line); border-radius: 10px; }

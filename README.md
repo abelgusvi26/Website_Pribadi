@@ -9,7 +9,7 @@ Portofolio pribadi berbahasa Indonesia yang menampilkan karya pengembangan web d
 | **Talamau Logistik Cargo** | Portal publik untuk menelusuri pengiriman kargo internasional lewat laut dan udara menggunakan nomor resi. | PHP |
 | **Yuka CatShop** | Rancangan situs toko kebutuhan kucing dengan katalog produk, pemesanan grooming dan penitipan, serta pemantauan stok. | Figma |
 
-Detail proyek di situs memuat peran, alur pengguna, dan tangkapan layar. Desain Yuka CatShop juga tersedia di [Figma](https://www.figma.com/design/EWVZNYmCsUytQmkSvzcG81/Yuka-CatShop-%7C-Website-UI-UX?node-id=0-1).
+Detail proyek di situs memuat peran, alur pengguna, dan tangkapan layar. [Coba demo pelacakan Talamau](https://cargo-trace-final-project-25qx.vercel.app/) dengan nomor resi contoh `CT-202611-TBYKLG`. Desain Yuka CatShop juga tersedia di [Figma](https://www.figma.com/design/EWVZNYmCsUytQmkSvzcG81/Yuka-CatShop-%7C-Website-UI-UX?node-id=0-1).
 
 ## Menjalankan di komputer
 
@@ -50,6 +50,10 @@ Jika mengganti `id` proyek yang ditautkan dari **Bidang Keahlian**, perbarui jug
 | `assets/` | Potret, favicon, gambar galeri, dan tangkapan layar |
 
 Animasi hero berjalan saat halaman dimuat. Bagian lain beranimasi kembali saat masuk ke layar dari kedua arah. Pengaturan **reduced motion** di perangkat menonaktifkan animasi tersebut.
+
+## Pratinjau tautan
+
+Situs menggunakan [gambar pratinjau BEELO](assets/beelo-preview.jpg) berukuran 1200 × 630 piksel untuk Open Graph dan kartu X. Saat situs dipublikasikan, pastikan gambar ini bisa diakses dari internet. Jika hosting berada di balik proxy atau memakai subfolder, isi variabel lingkungan `BEELO_SITE_URL` dengan URL publik lengkap situs, misalnya `https://contoh.com/portofolio`.
 
 ## Kontak
 

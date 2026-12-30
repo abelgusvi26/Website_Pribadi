@@ -14,6 +14,8 @@ $projects = [
         'techStack' => ['PHP'],
         'image' => 'assets/talamau-rute.png',
         'link' => 'preview',
+        'demoUrl' => 'https://cargo-trace-final-project-25qx.vercel.app/',
+        'sampleTrackingNumber' => 'CT-202611-TBYKLG',
         'description' => 'Aplikasi pengiriman kargo antarnegara melalui jalur laut Teluk Bayur–Port Klang dan jalur udara Bandara Minangkabau–KLIA Sepang.',
         'details' => [
             [
@@ -78,15 +80,48 @@ function escapeHtml(string $value): string
 {
     return htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
 }
+
+$pageTitle = 'BEELO — Abel Gusvi Pratama';
+$pageDescription = 'Portofolio Abel Gusvi Pratama yang menampilkan proyek PHP, pengembangan web, dan desain UI/UX.';
+$previewPath = 'assets/beelo-preview.jpg';
+$previewAlt = 'Portofolio BEELO dengan potret Abel Gusvi Pratama di depan latar arsitektur.';
+
+// Isi BEELO_SITE_URL dengan URL publik jika hosting memakai proxy atau subfolder.
+$siteUrl = rtrim(getenv('BEELO_SITE_URL') ?: '', '/');
+$host = $_SERVER['HTTP_HOST'] ?? '';
+if ($siteUrl === '' && preg_match('/^[a-z0-9.-]+(?::[0-9]+)?$/iD', $host)) {
+    $scheme = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off' ? 'https' : 'http';
+    $folder = rtrim(str_replace(DIRECTORY_SEPARATOR, '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/index.php')), '/');
+    $siteUrl = $scheme . '://' . $host . $folder;
+}
+$previewUrl = $siteUrl === '' ? $previewPath : $siteUrl . '/' . $previewPath;
 ?>
 <!doctype html>
 <html lang="id">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="BEELO adalah portofolio pribadi Abel Gusvi Pratama yang berfokus pada pengembangan web, desain UI/UX, dan eksperimen digital.">
+  <meta name="description" content="<?= escapeHtml($pageDescription) ?>">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:site_name" content="BEELO">
+  <meta property="og:title" content="<?= escapeHtml($pageTitle) ?>">
+  <meta property="og:description" content="<?= escapeHtml($pageDescription) ?>">
+  <?php if ($siteUrl !== ''): ?>
+    <meta property="og:url" content="<?= escapeHtml($siteUrl . '/') ?>">
+  <?php endif; ?>
+  <meta property="og:image" content="<?= escapeHtml($previewUrl) ?>">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="<?= escapeHtml($previewAlt) ?>">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="<?= escapeHtml($pageTitle) ?>">
+  <meta name="twitter:description" content="<?= escapeHtml($pageDescription) ?>">
+  <meta name="twitter:image" content="<?= escapeHtml($previewUrl) ?>">
+  <meta name="twitter:image:alt" content="<?= escapeHtml($previewAlt) ?>">
   <meta name="theme-color" content="#F4F0E8">
-  <title>BEELO — Abel Gusvi Pratama</title>
+  <title><?= escapeHtml($pageTitle) ?></title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -211,6 +246,8 @@ function escapeHtml(string $value): string
                   <button class="project-link w-full text-left" type="button" aria-haspopup="dialog" data-description="<?= escapeHtml($project['description']) ?>"
                     data-details="<?= escapeHtml(json_encode($project['details'] ?? [], JSON_THROW_ON_ERROR)) ?>"
                     data-screenshots="<?= escapeHtml(json_encode($screenshots, JSON_THROW_ON_ERROR)) ?>"
+                    data-demo-url="<?= escapeHtml($project['demoUrl'] ?? '') ?>"
+                    data-sample-tracking-number="<?= escapeHtml($project['sampleTrackingNumber'] ?? '') ?>"
                     data-figma-url="<?= escapeHtml($project['figmaUrl'] ?? '') ?>">
                 <?php else: ?>
                   <a class="project-link w-full text-left" href="<?= escapeHtml($project['link']) ?>">
@@ -268,7 +305,8 @@ function escapeHtml(string $value): string
         <p id="dialog-description"></p>
         <p class="eyebrow" id="dialog-stack"></p>
         <div class="dialog-details" id="dialog-details" hidden></div>
-        <a class="dialog-figma" id="dialog-figma" target="_blank" rel="noopener noreferrer" hidden>Lihat desain di Figma <span aria-hidden="true">↗</span></a>
+        <a class="dialog-project-link" id="dialog-project-link" target="_blank" rel="noopener noreferrer" hidden><span id="dialog-project-link-label"></span> <span aria-hidden="true">↗</span></a>
+        <p class="dialog-sample" id="dialog-sample" hidden>Nomor resi contoh <code></code></p>
         <div class="dialog-screenshots" id="dialog-screenshots" hidden></div>
       </div>
     </div>

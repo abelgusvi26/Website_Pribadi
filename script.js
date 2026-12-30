@@ -40,7 +40,9 @@ const dialogTitle = document.querySelector("#dialog-title");
 const dialogDescription = document.querySelector("#dialog-description");
 const dialogDetails = document.querySelector("#dialog-details");
 const dialogStack = document.querySelector("#dialog-stack");
-const dialogFigma = document.querySelector("#dialog-figma");
+const dialogProjectLink = document.querySelector("#dialog-project-link");
+const dialogProjectLinkLabel = document.querySelector("#dialog-project-link-label");
+const dialogSample = document.querySelector("#dialog-sample");
 const dialogScreenshots = document.querySelector("#dialog-screenshots");
 
 document.querySelectorAll("button.project-link[data-description]").forEach((button) => {
@@ -92,13 +94,18 @@ document.querySelectorAll("button.project-link[data-description]").forEach((butt
       return section;
     }));
 
-    const figmaUrl = button.dataset.figmaUrl;
-    dialogFigma.hidden = !figmaUrl;
-    if (figmaUrl) {
-      dialogFigma.href = figmaUrl;
+    const { demoUrl, figmaUrl, sampleTrackingNumber } = button.dataset;
+    const projectUrl = demoUrl || figmaUrl;
+    dialogProjectLink.hidden = !projectUrl;
+    if (projectUrl) {
+      dialogProjectLink.href = projectUrl;
+      dialogProjectLinkLabel.textContent = demoUrl ? "Coba Lacak Resi" : "Lihat desain di Figma";
     } else {
-      dialogFigma.removeAttribute("href");
+      dialogProjectLink.removeAttribute("href");
     }
+
+    dialogSample.hidden = !demoUrl || !sampleTrackingNumber;
+    dialogSample.querySelector("code").textContent = sampleTrackingNumber;
     dialog.showModal();
   });
 });
