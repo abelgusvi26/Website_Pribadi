@@ -1,4 +1,4 @@
-BEELO — Panduan menyesuaikan portofolio
+BELLO — Panduan menyesuaikan portofolio
 
 Foto hero dan Tentang
 Hero memakai beelo-hero.png, potret editorial yang diedit berdasarkan foto Abel.

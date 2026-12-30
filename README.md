@@ -1,4 +1,4 @@
-# BEELO — Portofolio Abel Gusvi Pratama
+# BELLO — Portofolio Abel Gusvi Pratama
 
 Portofolio pribadi berbahasa Indonesia yang menampilkan karya pengembangan web dan desain UI/UX. Situs ini menggunakan PHP untuk menampilkan daftar proyek dan keahlian, serta JavaScript untuk navigasi seluler, dialog proyek, dan animasi saat menggulir.
 
@@ -63,7 +63,7 @@ Animasi hero berjalan saat halaman dimuat. Bagian lain beranimasi kembali saat m
 
 ## Pratinjau tautan
 
-Situs menggunakan [gambar pratinjau BEELO](assets/beelo-preview.jpg) berukuran 1200 × 630 piksel untuk Open Graph dan kartu X. Saat situs dipublikasikan, pastikan gambar ini bisa diakses dari internet. Jika hosting berada di balik proxy atau memakai subfolder, isi variabel lingkungan `BEELO_SITE_URL` dengan URL publik lengkap situs, misalnya `https://contoh.com/portofolio`.
+Situs menggunakan [gambar pratinjau BELLO](assets/beelo-preview.jpg) berukuran 1200 × 630 piksel untuk Open Graph dan kartu X. Saat situs dipublikasikan, pastikan gambar ini bisa diakses dari internet. Jika hosting berada di balik proxy atau memakai subfolder, isi variabel lingkungan `BEELO_SITE_URL` dengan URL publik lengkap situs, misalnya `https://contoh.com/portofolio`.
 
 ## Kontak
 

@@ -81,10 +81,11 @@ function escapeHtml(string $value): string
     return htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
 }
 
-$pageTitle = 'BEELO — Abel Gusvi Pratama';
+$siteName = 'BELLO';
+$pageTitle = $siteName . ' — Abel Gusvi Pratama';
 $pageDescription = 'Portofolio Abel Gusvi Pratama yang menampilkan proyek PHP, pengembangan web, dan desain UI/UX.';
 $previewPath = 'assets/beelo-preview.jpg';
-$previewAlt = 'Portofolio BEELO dengan potret Abel Gusvi Pratama di depan latar arsitektur.';
+$previewAlt = 'Portofolio ' . $siteName . ' dengan potret Abel Gusvi Pratama di depan latar arsitektur.';
 
 // Isi BEELO_SITE_URL dengan URL publik jika hosting memakai proxy atau subfolder.
 $siteUrl = rtrim(getenv('BEELO_SITE_URL') ?: '', '/');
@@ -108,7 +109,7 @@ $previewUrl = $siteUrl === '' ? $previewPath : $siteUrl . '/' . $previewPath;
   <meta name="description" content="<?= escapeHtml($pageDescription) ?>">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="id_ID">
-  <meta property="og:site_name" content="BEELO">
+  <meta property="og:site_name" content="<?= escapeHtml($siteName) ?>">
   <meta property="og:title" content="<?= escapeHtml($pageTitle) ?>">
   <meta property="og:description" content="<?= escapeHtml($pageDescription) ?>">
   <?php if ($siteUrl !== ''): ?>
@@ -138,7 +139,7 @@ $previewUrl = $siteUrl === '' ? $previewPath : $siteUrl . '/' . $previewPath;
   <a class="skip-link" href="#main">Lewati ke konten utama</a>
   <header class="site-header">
     <div class="site-shell header-inner flex items-center justify-between">
-      <a class="wordmark" href="#top" aria-label="BEELO, beranda">BEELO</a>
+      <a class="wordmark" href="#top" aria-label="<?= escapeHtml($siteName) ?>, beranda"><?= escapeHtml($siteName) ?></a>
       <button class="menu-toggle" type="button" aria-label="Buka navigasi" aria-expanded="false" aria-controls="site-navigation">
         <span></span><span></span>
       </button>
@@ -158,7 +159,7 @@ $previewUrl = $siteUrl === '' ? $previewPath : $siteUrl . '/' . $previewPath;
         <p class="hero-kicker eyebrow"><span></span> Portofolio Desain &amp; Web</p>
 
         <!-- Lapisan 2: tulisan merek berada di belakang potret. -->
-        <h1 id="hero-title" class="hero-title">BEELO</h1>
+        <h1 id="hero-title" class="hero-title"><?= escapeHtml($siteName) ?></h1>
 
         <!-- Lapisan 3: potret editorial dengan latar transparan. -->
         <img class="hero-portrait" src="assets/beelo-hero.png" alt="Potret editorial Abel Gusvi Pratama mengenakan jaket kulit hitam" fetchpriority="high">
